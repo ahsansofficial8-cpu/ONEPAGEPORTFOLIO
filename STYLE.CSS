@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #081b29;
+    color: #ededed;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    color: #ededed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+.navbar a {
+    font-size: 18px;
+    color: #ededed;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-left: 35px;
+    /* transition: 0.5s ease-in-out;  DELAY IN HOVER COLOR EFFECT */
+}
+
+.navbar a:hover,
+.navbar.a.active,
+.logo {
+    color: aqua;
+}
+
+.home {
+    padding: 0 10%;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(50px); /* Start slightly lower */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* End at original position */
+    }
+}
+
+.home-content h2 {
+    font-size: 56px;
+    font-weight: bold;
+    animation: typing 5s steps(50,End), blinking 0.95s step-end infinite;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: #00abf0 solid;
+    border-width: 2px;
+    animation-delay: 0.9s; /* Delay before h2 appears */
+}
+@keyframes blinking {
+    from,
+    to{
+        border-color: transparent;
+    }
+    50%{
+        border-color: #00abf0;
+    }
+}
+
+.home-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #00abf0;
+    animation: showRight 2s forwards;
+    animation-delay: 6s; /* Delay before h3 appears */
+}
+
+.home-content p {
+    font-size: 16px;
+    margin: 20px 0 40px;
+    animation: fadeIn 3s forwards;
+    animation-delay: 7s; /* Delay before paragraph appears */
+}
+
+.profile-photo {
+    width: 300px; /* Increased size */
+    height: 350px; /* Increased size */
+    border-radius: 50%; /* Circular border */
+    border: 5px solid #00abf0; /* Border color */
+    transition: box-shadow 0.9s ease; /* Smooth transition for hover effect */
+    margin-left: 290px; /* Align to the right */
+    display: block; /* Ensure it behaves as a block element */
+}
+
+.profile-photo:hover {
+    /* box-shadow: 0 0 50PX rgba(0, 171, 240, 0.8); Glow effect on hover */
+    transform: scale(1.3);
+}
+
+.home-content.btn-box {
+    display: flex;
+    width: 345px;
+    height: 50px;
+}
+
+.btn-box a {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 100%;
+
+    border: 2px solid #00abf0;
+    border-radius: 8px;
+    font-size: 19px;
+    color: #00abf0;
+    text-decoration: none;
+    font-weight: 600px;
+    letter-spacing: 1px;
+    z-index: 1;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.btn-box a:nth-child(1) {
+    background: transparent;
+    color: #00abf0;
+}
+
+.btn-box a:nth-child(1):hover {
+    color: #00abf0;
+}
+
+.btn-box a:nth-child(1)::before {
+    background: #00abf0;
+}
+
+.btn-box a::before {
+    content: '';
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: aqua;
+    z-index: -1;
+    transition: .5s;
+}
+
+.btn-box a:hover::before {
+    width: 100%;
+}
+
+.home-sci {
+    position: absolute;
+    bottom: 40px;
+    width: 170px;
+    background: aqua;
+    display: flex;
+    justify-content: space-between;
+}
+
+.home-sci a {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid #00abf0;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #081b29;
+    text-decoration: none;
+    z-index: 1;
+}
+
+.home-sci a::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: aqua;
+    z-index: -1;
+    transition: 0.5s;
+}
+
+.home-sci a:hover::before {
+    width: 100%;
+    background-color: black;
+}
+
+@keyframes showRight {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 100PX;
+    }
+}
+@keyframes typing {
+
+    from{
+        width: 0%;
+    }
+    to{
+        width: 100%;
+    }
+
+}
